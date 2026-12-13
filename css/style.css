@@ -1,0 +1,538 @@
+:root {
+  --bg: #f5ecd7;
+  --ink: #1d2a3a;
+  --mut: #5d6a78;
+  --gold: #a87a14;
+  --card: #fffaf0;
+  --line: #e3d6b4;
+  --sky1: #0b1522;
+  --sky2: #1d3b5c;
+  --btn: #1d2a3a;
+  --btnink: #f5ecd7;
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0b1522;
+    --ink: #f3ead3;
+    --mut: #9fb0c3;
+    --gold: #e0b85a;
+    --card: #12223a;
+    --line: #243a57;
+    --btn: #e0b85a;
+    --btnink: #1a1405;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0b1522;
+  --ink: #f3ead3;
+  --mut: #9fb0c3;
+  --gold: #e0b85a;
+  --card: #12223a;
+  --line: #243a57;
+  --btn: #e0b85a;
+  --btnink: #1a1405;
+}
+html {
+  scroll-padding-top: env(safe-area-inset-top, 0px);
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font:
+    16px/1.6 "Work Sans",
+    system-ui,
+    sans-serif;
+}
+html[lang="ar"] body {
+  font-family: "Cairo", "Work Sans", sans-serif;
+}
+h1,
+h2,
+h3,
+.logo,
+.price,
+.tot {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-weight: 600;
+  line-height: 1.1;
+  margin: 0;
+}
+html[lang="ar"] h1,
+html[lang="ar"] h2,
+html[lang="ar"] h3,
+html[lang="ar"] .logo,
+html[lang="ar"] .price,
+html[lang="ar"] .tot {
+  font-family: "Cairo", serif;
+  font-weight: 700;
+}
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0 0 auto;
+  height: env(safe-area-inset-top, 0px);
+  background: var(--bg);
+  z-index: 10;
+}
+header {
+  position: sticky;
+  top: env(safe-area-inset-top, 0px);
+  z-index: 9;
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.6rem 1rem;
+}
+.logo {
+  font-size: 1.7rem;
+  color: var(--gold);
+  text-decoration: none;
+  margin-inline-end: auto;
+}
+.lang {
+  display: flex;
+  gap: 0.1rem;
+}
+.lang button {
+  color: var(--ink);
+  padding: 0.3rem 0.65rem;
+  border-radius: 99px;
+  font: inherit;
+  font-size: 0.9rem;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+.lang button.on {
+  background: var(--gold);
+  color: #1a1405;
+}
+nav {
+  position: fixed;
+  inset: auto 0 0 0;
+  z-index: 9;
+  display: flex;
+  background: var(--card);
+  border-top: 1px solid var(--line);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+nav a {
+  flex: 1;
+  text-align: center;
+  padding: 0.7rem 0.1rem;
+  font-size: 0.7rem;
+  color: var(--mut);
+  text-decoration: none;
+  border-top: 3px solid transparent;
+}
+nav a.on {
+  color: var(--gold);
+  border-top-color: var(--gold);
+}
+nav a:focus-visible,
+.lang button:focus-visible,
+.btn:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: -3px;
+}
+.badge {
+  display: inline-block;
+  min-width: 1.4em;
+  text-align: center;
+  border-radius: 99px;
+  background: var(--gold);
+  color: #1a1405;
+  font-size: 0.75rem;
+  margin-inline-start: 0.3rem;
+}
+main {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0 1rem 6rem;
+}
+.hero {
+  position: relative;
+  overflow: hidden;
+  margin: 0 -1rem;
+  padding: 3rem 1.25rem 12rem;
+  color: #f3ead3;
+  background:
+    radial-gradient(1.5px 1.5px at 20% 28%, #fff, #0000), radial-gradient(2px 2px at 68% 18%, #fff, #0000),
+    radial-gradient(1.5px 1.5px at 44% 52%, #fff, #0000), radial-gradient(1.5px 1.5px at 86% 44%, #fff, #0000),
+    radial-gradient(2px 2px at 8% 58%, #fff, #0000), linear-gradient(180deg, var(--sky1), var(--sky2));
+}
+.hero h1 {
+  font-size: clamp(2.6rem, 10vw, 4.4rem);
+  max-width: 14ch;
+  position: relative;
+}
+.hero p {
+  max-width: 42ch;
+  color: #cdd8e4;
+  margin: 1rem 0 0;
+  position: relative;
+}
+.hero svg {
+  position: absolute;
+  inset: auto 0 -1px 0;
+  width: 100%;
+  height: auto;
+}
+.bar {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 0.75rem;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--gold);
+  border-radius: 18px;
+  padding: 1rem;
+  margin: -3.5rem 0 2rem;
+  position: relative;
+}
+label {
+  display: block;
+  font-size: 0.85rem;
+  color: var(--mut);
+  margin-bottom: 0.2rem;
+}
+input,
+select {
+  width: 100%;
+  font: inherit;
+  color: var(--ink);
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 0.55rem 0.6rem;
+}
+.btn {
+  display: inline-block;
+  background: var(--btn);
+  color: var(--btnink);
+  border: 1.5px solid var(--btn);
+  border-radius: 99px;
+  padding: 0.7rem 1.4rem;
+  font:
+    600 1rem "Work Sans",
+    sans-serif;
+  text-decoration: none;
+  cursor: pointer;
+  text-align: center;
+}
+html[lang="ar"] .btn {
+  font-family: "Cairo", sans-serif;
+}
+.btn.on {
+  background: none;
+  color: var(--gold);
+  border-color: var(--gold);
+}
+h2 {
+  font-size: 2.2rem;
+  margin: 2.2rem 0 1rem;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1rem;
+}
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.card .pic {
+  height: 96px;
+  background:
+    radial-gradient(circle at 50% 118%, #ffd37a 0 12px, #0000 13px),
+    radial-gradient(circle at 50% 100%, #cdbf9a 0 48px, #0000 49px), linear-gradient(var(--sky1), var(--sky2));
+}
+.card .in {
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  flex: 1;
+}
+.card h3 {
+  font-size: 1.5rem;
+}
+.card p {
+  margin: 0;
+  color: var(--mut);
+}
+.price {
+  font-size: 1.6rem;
+  color: var(--gold);
+}
+.card .btn {
+  margin-top: auto;
+}
+.list {
+  display: grid;
+  gap: 0.75rem;
+  padding: 0;
+  list-style: none;
+  margin: 0;
+}
+.list li {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-inline-start: 4px solid var(--gold);
+  border-radius: 14px;
+  padding: 0.9rem 1rem;
+}
+.list b {
+  display: block;
+}
+.list a {
+  color: var(--gold);
+}
+.row {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.sum {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 1rem;
+  margin: 1rem 0;
+  display: grid;
+  gap: 0.3rem;
+}
+.tot {
+  font-size: 1.9rem;
+  color: var(--gold);
+}
+.form {
+  display: grid;
+  gap: 0.9rem;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+}
+.form .full {
+  grid-column: 1/-1;
+}
+footer {
+  border-top: 1px solid var(--line);
+  padding: 1.5rem 1rem 6rem;
+  text-align: center;
+  font-size: 0.9rem;
+  color: var(--mut);
+}
+footer a {
+  color: var(--gold);
+}
+.note {
+  color: var(--mut);
+  font-size: 0.9rem;
+}
+.hero .cta {
+  position: relative;
+  margin-top: 1.4rem;
+  background: var(--gold);
+  border-color: var(--gold);
+  color: #1a1405;
+}
+.cta2 {
+  margin-top: 1rem;
+}
+.shot {
+  margin: 0 0 1.5rem;
+}
+figure[data-lb] {
+  cursor: zoom-in;
+}
+figure[data-lb]:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 3px;
+  border-radius: 18px;
+}
+.gal {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.6rem;
+}
+.gal figure {
+  margin: 0;
+}
+.gal img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4/3;
+  object-fit: cover;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+}
+.gal figcaption {
+  font-size: 0.78rem;
+  color: var(--mut);
+  margin-top: 0.25rem;
+}
+.gal figure:first-child {
+  grid-column: 1/-1;
+}
+.gal figure:first-child img {
+  aspect-ratio: 16/9;
+}
+@media (min-width: 700px) {
+  .gal {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .gal figure:first-child {
+    grid-column: span 2;
+  }
+}
+.pair {
+  display: grid;
+  gap: 0.6rem;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  margin: 1rem 0;
+}
+.pair .shot {
+  margin: 0;
+}
+.lb {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  background: rgba(5, 10, 18, 0.94);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  color: #f3ead3;
+  cursor: zoom-out;
+  text-align: center;
+}
+.lb img {
+  max-width: 100%;
+  max-height: 80vh;
+  border-radius: 12px;
+}
+.shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 18px;
+  border: 1px solid var(--line);
+}
+.hero .cta3 {
+  position: relative;
+  margin-top: 1.4rem;
+  background: none;
+  color: #f3ead3;
+  border-color: #f3ead3;
+}
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.5rem;
+  text-align: center;
+  color: var(--mut);
+  font-size: 0.85rem;
+}
+.stats b {
+  display: block;
+  font:
+    600 1.9rem "Cormorant Garamond",
+    Georgia,
+    serif;
+  color: var(--gold);
+}
+@media (max-width: 420px) {
+  .stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+.lit {
+  animation: glow 3s ease-in-out infinite alternate;
+}
+@keyframes glow {
+  from {
+    opacity: 0.5;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.tabs {
+  display: flex;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+  margin: 0.5rem 0;
+}
+.tabs button {
+  font: inherit;
+  color: var(--ink);
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 99px;
+  padding: 0.4rem 0.9rem;
+  cursor: pointer;
+}
+.tabs button.on {
+  background: var(--gold);
+  color: #1a1405;
+  border-color: var(--gold);
+}
+.tabs button:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 2px;
+}
+.ms {
+  font-size: 1.6rem;
+  margin: 1.6rem 0 0.5rem;
+}
+.menu {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.menu li {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  padding: 0.35rem 0;
+}
+.menu i {
+  flex: 1;
+  border-bottom: 1px dotted var(--line);
+  min-width: 1rem;
+}
+.menu b {
+  color: var(--gold);
+  white-space: nowrap;
+}
+@media (prefers-reduced-motion: reduce) {
+  .lit {
+    animation: none;
+  }
+}
+.card .cpic {
+  display: block;
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+}
+.card .art {
+  display: block;
+  width: 100%;
+  height: 150px;
+}

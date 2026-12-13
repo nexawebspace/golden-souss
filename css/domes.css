@@ -1,0 +1,137 @@
+/* ===== Design 3 : formes en dôme ===== */
+:root {
+  --bg: #eadfc8;
+  --ink: #16301f;
+  --mut: #5f6d5a;
+  --gold: #8f6a12;
+  --card: #f7f0e0;
+  --line: #d6c7a4;
+  --sky1: #0d2417;
+  --sky2: #1f5a37;
+  --btn: #1f5a37;
+  --btnink: #f7f0e0;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0d1a12;
+    --ink: #efe8d3;
+    --mut: #a2b3a0;
+    --gold: #d9b450;
+    --card: #15291b;
+    --line: #26402e;
+    --sky1: #07130c;
+    --sky2: #1f5a37;
+    --btn: #d9b450;
+    --btnink: #1a1405;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0d1a12;
+  --ink: #efe8d3;
+  --mut: #a2b3a0;
+  --gold: #d9b450;
+  --card: #15291b;
+  --line: #26402e;
+  --sky1: #07130c;
+  --sky2: #1f5a37;
+  --btn: #d9b450;
+  --btnink: #1a1405;
+}
+h2,
+.ms {
+  text-align: center;
+}
+.hero {
+  margin: 1rem -1rem 0;
+  border-radius: 50% 50% 0 0 / 200px 200px 0 0;
+  padding: 6rem 1.5rem 11rem;
+  text-align: center;
+}
+.hero h1 {
+  font-size: clamp(2.2rem, 8vw, 3.8rem);
+  max-width: 12ch;
+  margin-inline: auto;
+}
+.hero p {
+  margin-inline: auto;
+}
+.bar {
+  border-radius: 30px;
+  border-top: 1px solid var(--line);
+  border-bottom: 3px solid var(--gold);
+}
+.shot img {
+  border-radius: 50% 50% 18px 18px / 34% 34% 18px 18px;
+}
+.gal figure,
+.gal figcaption {
+  text-align: center;
+}
+.gal img,
+.gal figure:first-child img {
+  border-radius: 50% 50% 14px 14px / 38% 38% 14px 14px;
+}
+.card {
+  border-radius: 50% 50% 22px 22px / 90px 90px 22px 22px;
+}
+.card .pic {
+  height: 130px;
+  background:
+    radial-gradient(circle at 50% 100%, #ffd37a 0 10px, #0000 11px),
+    radial-gradient(circle at 50% 100%, #cdbf9a 0 62px, #0000 63px), linear-gradient(var(--sky1), var(--sky2));
+}
+.card .in {
+  text-align: center;
+  align-items: center;
+}
+.list li {
+  border-radius: 30px 30px 14px 14px;
+  border-inline-start: 1px solid var(--line);
+  border-top: 3px solid var(--gold);
+}
+.stats div {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 999px 999px 14px 14px;
+  padding: 1rem 0.3rem 0.6rem;
+}
+.sum {
+  border-radius: 30px 30px 18px 18px;
+}
+nav {
+  inset: auto 0.6rem calc(0.6rem + env(safe-area-inset-bottom, 0px)) 0.6rem;
+  border: 1px solid var(--line);
+  border-radius: 26px;
+  padding-bottom: 0;
+  box-shadow: 0 6px 22px rgba(0, 0, 0, 0.25);
+}
+nav a {
+  position: relative;
+  border-top: 0;
+  padding-top: 0.85rem;
+}
+nav a.on {
+  border-top: 0;
+  color: var(--gold);
+}
+nav a.on::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 28px;
+  height: 14px;
+  border-radius: 28px 28px 0 0;
+  background: var(--gold);
+}
+footer {
+  margin-top: 2rem;
+  border-radius: 50% 50% 0 0 / 40px 40px 0 0;
+}
+.tabs {
+  justify-content: center;
+}
+.lb img {
+  border-radius: 50% 50% 14px 14px / 12% 12% 14px 14px;
+}
